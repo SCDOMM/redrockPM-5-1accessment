@@ -25,6 +25,9 @@ class HomeAdapter(val context: Context) :
         dataList=list
         notifyDataSetChanged()
     }
+    init {
+        setHasStableIds(true)
+    }
     fun getArrayList(): ArrayList<CardModel> {return ArrayList(dataList) }
     inner class ViewHolder(private val binding: FragmentHomeItemBinding) :
         RecyclerView.ViewHolder(binding.root) {
@@ -58,8 +61,6 @@ class HomeAdapter(val context: Context) :
        notifyItemMoved(fromPosition,toPosition)
     }
 
-
-
     override fun onCreateViewHolder(p0: ViewGroup, p1: Int): ViewHolder {
         val binding = FragmentHomeItemBinding.inflate(LayoutInflater.from(p0.context), p0, false)
         return ViewHolder(binding)
@@ -72,6 +73,22 @@ class HomeAdapter(val context: Context) :
     override fun getItemCount(): Int {
         return dataList.size
     }
+
+    override fun getItemId(position: Int): Long {
+        return dataList[position].id.toLong()
+    }
+    fun removeItem(id: Int){
+        val found= dataList.find { it.id==id }
+        if(found!=null){
+            dataList.remove(found)
+            notifyItemRemoved(id)
+            notifyItemRangeChanged(id,dataList.size)
+        }
+    }
+    fun foundId(position: Int): Int{
+        return dataList[position].id
+    }
+
 }
 
 interface HomeOnClickListener {

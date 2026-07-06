@@ -33,7 +33,7 @@ class MainActivity : FragmentActivity() {
         fragments.add { PersonalFragment() }
         val adapter = MainAdapter(fragments, this)
         binding.mainVP2Default.adapter = adapter
-
+        binding.mainVP2Default.isUserInputEnabled=false
         if(!esp.getBoolean("LoginStatus",false)){
             startActivity(Intent(this, LoginActivity::class.java))
             SharedPreferenceUtil.initializationSP(this)

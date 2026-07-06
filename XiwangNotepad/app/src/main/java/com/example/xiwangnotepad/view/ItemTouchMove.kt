@@ -2,6 +2,7 @@ package com.example.xiwangnotepad.view
 
 import android.graphics.Canvas
 import android.graphics.Color
+import android.util.Log
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.example.xiwangnotepad.R

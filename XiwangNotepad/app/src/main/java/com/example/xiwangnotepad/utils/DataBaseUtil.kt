@@ -23,10 +23,8 @@ import com.example.xiwangnotepad.repository.data.CardModel
 interface CardDao {
     @Insert
     suspend fun insertCard(data: CardModel)
-
     @Update
     suspend fun updateCard(data: CardModel)
-
     @Delete
     suspend fun deleteCard(data: CardModel)
     @Query("DELETE FROM card_model")
@@ -47,7 +45,7 @@ object DataBaseClient{
     private var INSTANCE: CardDataBase?=null
     fun getDataBase(context: Context): CardDataBase{
         return INSTANCE?:synchronized(this){
-            val instance=Room.databaseBuilder(context.applicationContext, CardDataBase::class.java,"card_model").build()
+            val instance=Room.databaseBuilder(context, CardDataBase::class.java,"card_model").build()
             INSTANCE=instance
             instance
         }

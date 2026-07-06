@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.xiwangnotepad.repository.data.CardModel
 import com.example.xiwangnotepad.utils.CardDao
 import com.example.xiwangnotepad.utils.DataBaseClient
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -21,42 +20,66 @@ import kotlinx.coroutines.launch
  *
  */
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
-    private var _liveData = MutableLiveData<ArrayList<CardModel>>()
-    val liveData: LiveData<ArrayList<CardModel>> get() = _liveData
+    private var _liveData = MutableLiveData<HomeState>()
+    val liveData: LiveData<HomeState> get() = _liveData
+    private lateinit var dataList: ArrayList<CardModel>
     private var cardDao: CardDao = DataBaseClient.getDataBase(application).cardDao()
+    var animCount: Int = 0
+
     init {
         viewModelScope.launch {
-         _liveData.value = cardDao.getAllCards() as ArrayList<CardModel>?
-        }
-    }
-    fun refreshLiveData(){
-        viewModelScope.launch {
-            _liveData.value = cardDao.getAllCards() as ArrayList<CardModel>?
-        }
-    }
-    fun moveItem(newOrderList: ArrayList<CardModel>){
-        viewModelScope.launch(Dispatchers.IO) {
-            newOrderList.forEachIndexed { index, card ->
-                cardDao.updateSortOrder(card.id,index)
-            }
-        }
-    }
-    fun removeItem(position: Int) {
-        val currentList = _liveData.value ?: return
-        if (currentList.indices.contains(position)) {
-            viewModelScope.launch {
-                cardDao.deleteCard(currentList[position])
-            }
-            currentList.removeAt(position)
-            _liveData.value = currentList
+//          addInstance()
+            dataList = cardDao.getAllCards() as ArrayList<CardModel>
+            _liveData.value = HomeState.NormalState(dataList)
         }
     }
 
-    fun createInstance(){
+    fun refreshLiveData() {
         viewModelScope.launch {
-            for (i in 1..20){
-                cardDao.insertCard(CardModel(0,i,(114514+i).toString(),1715286345000,""))
+            dataList = cardDao.getAllCards() as ArrayList<CardModel>
+            _liveData.value = HomeState.NormalState(dataList)
+        }
+    }
+
+    fun moveItem(newOrderList: ArrayList<CardModel>) {
+        viewModelScope.launch(Dispatchers.IO) {
+            newOrderList.forEachIndexed { index, card ->
+                cardDao.updateSortOrder(card.id, index)
             }
         }
     }
+
+    fun removeItem(id: Int) {
+        val found = dataList.find { it.id == id }
+        if (found != null && dataList.contains(found)) {
+            viewModelScope.launch {
+                cardDao.deleteCard(found)
+            }
+            _liveData.value = HomeState.DeleteState(dataList, id)
+        }
+    }
+
+    fun incrementAnimCount() {
+        animCount++
+    }
+
+    fun decrementAnimCount() {
+        animCount--
+    }
+
+
+    fun addInstance() {
+        viewModelScope.launch {
+            for (i in 1..50) {
+                cardDao.insertCard(CardModel(0, i, (1919810 + i).toString(), 1715286345000, ""))
+            }
+        }
+    }
+}
+
+sealed class HomeState {
+    data class NormalState(val dataList: ArrayList<CardModel>?) : HomeState()
+
+//    data class RefreshState(val dataList: ArrayList<CardModel>?, val id: Int) : HomeState()
+    data class DeleteState(val dataList: ArrayList<CardModel>?, val id: Int) : HomeState()
 }
