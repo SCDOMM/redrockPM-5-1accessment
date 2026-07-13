@@ -9,9 +9,9 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Update
-import com.example.xiwangnotepad.repository.data.CardModel
+import com.example.lib.core.repository.data.CardModel
 
-/**   
+/**
  * 包名称： com.example.xiwangnotepad.utils
  * 类名称：DataBaseUtil
  * 类描述：TODO

@@ -15,9 +15,9 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.lib.core.repository.data.CardModel
 import com.example.xiwangnotepad.R
 import com.example.xiwangnotepad.databinding.FragmentHomeBinding
-import com.example.xiwangnotepad.repository.data.CardModel
 import com.example.xiwangnotepad.utils.acquireAnimator1
 import com.example.xiwangnotepad.utils.acquireAnimator2
 import com.example.xiwangnotepad.view.ItemTouchHelperCallback

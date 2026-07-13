@@ -4,8 +4,8 @@ import android.icu.util.Calendar
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
+import com.example.lib.core.repository.data.CardModel
 import com.example.xiwangnotepad.databinding.ActivityHomeDetailsBinding
-import com.example.xiwangnotepad.repository.data.CardModel
 import com.example.xiwangnotepad.utils.toYmdHm
 import com.example.xiwangnotepad.view.fragment.BottomTimeFragment
 import com.example.xiwangnotepad.viewmodel.BottomTimeViewModel2

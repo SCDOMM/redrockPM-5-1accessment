@@ -5,10 +5,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.xiwangnotepad.repository.ResponseSingleData
-import com.example.xiwangnotepad.repository.api.PersonalClient
-import com.example.xiwangnotepad.repository.data.LoginDTO
-import com.example.xiwangnotepad.repository.data.LoginModel
+import com.example.lib.core.repository.ResponseSingleData
+import com.example.lib.core.repository.api.PersonalClient
+import com.example.lib.core.repository.data.*
 import kotlinx.coroutines.launch
 import retrofit2.Call
 import retrofit2.Callback

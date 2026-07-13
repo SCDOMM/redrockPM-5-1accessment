@@ -5,10 +5,8 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
-import com.example.xiwangnotepad.R
-import com.example.xiwangnotepad.databinding.ActivityMainBinding
+import com.example.lib.core.repository.data.RegisterModel
 import com.example.xiwangnotepad.databinding.ActivityRegisterBinding
-import com.example.xiwangnotepad.repository.data.RegisterModel
 import com.example.xiwangnotepad.utils.showToast
 import com.example.xiwangnotepad.utils.wordMaxLimit
 import com.example.xiwangnotepad.viewmodel.RegisterState
@@ -41,7 +39,13 @@ class RegisterActivity : AppCompatActivity() {
                 showToast(this,"错误！两次输入密码不一致！")
                 return@setOnClickListener
             }
-            viewModel.requestData(RegisterModel(binding.registerEtvUsername.text.toString(),binding.registerEtvAccount.text.toString(),binding.registerEtvPassword.text.toString()))
+            viewModel.requestData(
+                RegisterModel(
+                    binding.registerEtvUsername.text.toString(),
+                    binding.registerEtvAccount.text.toString(),
+                    binding.registerEtvPassword.text.toString()
+                )
+            )
         }
     }
     fun registerObserver(){

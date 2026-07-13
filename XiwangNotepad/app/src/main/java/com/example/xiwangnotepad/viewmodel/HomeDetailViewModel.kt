@@ -5,10 +5,8 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.xiwangnotepad.repository.data.CardModel
+import com.example.lib.core.repository.data.CardModel
 import com.example.xiwangnotepad.utils.CardDao
 import com.example.xiwangnotepad.utils.DataBaseClient
 import kotlinx.coroutines.launch

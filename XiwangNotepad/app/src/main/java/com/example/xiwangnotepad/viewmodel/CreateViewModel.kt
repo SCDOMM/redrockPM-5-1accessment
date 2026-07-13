@@ -2,9 +2,8 @@ package com.example.xiwangnotepad.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.example.xiwangnotepad.repository.data.CardModel
+import com.example.lib.core.repository.data.CardModel
 import com.example.xiwangnotepad.utils.DataBaseClient
 import kotlinx.coroutines.launch
 
@@ -18,7 +17,7 @@ import kotlinx.coroutines.launch
  */
 class CreateViewModel(application: Application) : AndroidViewModel(application) {
     private val cardDao = DataBaseClient.getDataBase(application).cardDao()
-    fun postData(cardData: CardModel, onSuccess: () -> Unit,onFailed:()-> Unit) {
+    fun postData(cardData: CardModel, onSuccess: () -> Unit, onFailed:()-> Unit) {
         try{
         viewModelScope.launch {
             cardDao.insertCard(cardData)

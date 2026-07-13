@@ -3,8 +3,8 @@ package com.example.xiwangnotepad.utils
 import android.util.Log
 import android.widget.DatePicker
 import android.widget.TimePicker
-import com.example.xiwangnotepad.repository.data.HmTimeModel
-import com.example.xiwangnotepad.repository.data.YmdHmTimeModel
+import com.example.lib.core.repository.data.HmTimeModel
+import com.example.lib.core.repository.data.YmdHmTimeModel
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -23,10 +23,10 @@ fun Long.toYmdHm(): String{
 }
 fun TimePicker.getTime(): HmTimeModel{
     Log.d("time is",this.hour.toString())
-    return HmTimeModel(this.hour,this.minute)
+    return HmTimeModel(this.hour, this.minute)
 }
 fun DatePicker.getTime(): YmdHmTimeModel{
-    return YmdHmTimeModel(this.year,this.month,this.dayOfMonth,0,0)
+    return YmdHmTimeModel(this.year, this.month, this.dayOfMonth, 0, 0)
 }
 //fun getTimeSamp(timePicker: TimePicker,datePicker: DatePicker):Long{
 //    val year=datePicker.year

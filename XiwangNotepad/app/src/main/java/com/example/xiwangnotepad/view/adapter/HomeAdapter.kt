@@ -5,8 +5,8 @@ import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.lib.core.repository.data.CardModel
 import com.example.xiwangnotepad.databinding.FragmentHomeItemBinding
-import com.example.xiwangnotepad.repository.data.CardModel
 import com.example.xiwangnotepad.utils.toYmdHm
 
 /**   

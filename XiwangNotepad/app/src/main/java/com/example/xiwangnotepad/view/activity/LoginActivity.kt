@@ -5,10 +5,8 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
-import com.example.xiwangnotepad.R
+import com.example.lib.core.repository.data.LoginModel
 import com.example.xiwangnotepad.databinding.ActivityLoginBinding
-import com.example.xiwangnotepad.databinding.ActivityMainBinding
-import com.example.xiwangnotepad.repository.data.LoginModel
 import com.example.xiwangnotepad.utils.SharedPreferenceUtil
 import com.example.xiwangnotepad.utils.showToast
 import com.example.xiwangnotepad.utils.wordMaxLimit

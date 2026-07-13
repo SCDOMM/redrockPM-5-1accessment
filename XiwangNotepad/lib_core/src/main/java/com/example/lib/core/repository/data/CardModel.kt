@@ -1,4 +1,4 @@
-package com.example.xiwangnotepad.repository.data
+package com.example.lib.core.repository.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

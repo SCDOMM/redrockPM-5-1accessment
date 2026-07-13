@@ -7,8 +7,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
+import com.example.lib.core.repository.data.CardModel
 import com.example.xiwangnotepad.databinding.FragmentCreateBinding
-import com.example.xiwangnotepad.repository.data.CardModel
 import com.example.xiwangnotepad.utils.showToast
 import com.example.xiwangnotepad.utils.toYmdHm
 import com.example.xiwangnotepad.viewmodel.BottomTimeViewModel2
@@ -36,7 +36,13 @@ class CreateFragment : Fragment() {
             initTime()
         }
         binding.createBtnConfirm.setOnClickListener {
-            val cardData= CardModel(0,0,binding.createEtvName.text.toString(),timeSamp,binding.createEtvRemark.text.toString())
+            val cardData= CardModel(
+                0,
+                0,
+                binding.createEtvName.text.toString(),
+                timeSamp,
+                binding.createEtvRemark.text.toString()
+            )
             viewModel.postData(cardData,{
                 showToast(requireContext(),"保存成功！")
                 binding.createEtvName.setText("")

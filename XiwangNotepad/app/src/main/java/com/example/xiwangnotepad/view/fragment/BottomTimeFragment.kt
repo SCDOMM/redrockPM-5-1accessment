@@ -5,8 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
+import com.example.lib.core.repository.data.YmdHmTimeModel
 import com.example.xiwangnotepad.databinding.FragmentTimeDialogBinding
-import com.example.xiwangnotepad.repository.data.YmdHmTimeModel
 import com.example.xiwangnotepad.viewmodel.BottomTimeViewModel
 import com.example.xiwangnotepad.viewmodel.BottomTimeViewModel2
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
@@ -39,7 +39,15 @@ class BottomTimeFragment : BottomSheetDialogFragment() {
             bottomSheet.show(parentFragmentManager, "TimeDialog2")
         }
         binding.timeBtnConfirm.setOnClickListener {
-            viewModel2.setDate(YmdHmTimeModel(binding.timeDpDate.year,binding.timeDpDate.month,binding.timeDpDate.dayOfMonth,hour,minute))
+            viewModel2.setDate(
+                YmdHmTimeModel(
+                    binding.timeDpDate.year,
+                    binding.timeDpDate.month,
+                    binding.timeDpDate.dayOfMonth,
+                    hour,
+                    minute
+                )
+            )
             requireActivity().supportFragmentManager.beginTransaction().remove(this).commit()
         }
         initObserver()

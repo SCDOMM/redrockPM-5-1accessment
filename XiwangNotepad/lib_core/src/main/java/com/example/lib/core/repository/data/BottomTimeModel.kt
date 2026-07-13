@@ -1,4 +1,4 @@
-package com.example.xiwangnotepad.repository.data
+package com.example.lib.core.repository.data
 
 /**
  * 包名称： com.example.xiwangnotepad.repository.data

@@ -14,7 +14,6 @@ android {
     defaultConfig {
         applicationId = "com.example.xiwangnotepad"
         minSdk = 26
-        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -40,14 +39,14 @@ android {
     }
 }
 dependencies {
-    val room_version = "2.8.4"
-    implementation("androidx.room:room-runtime:$room_version")
-    implementation("androidx.room:room-ktx:$room_version")
-    ksp("androidx.room:room-compiler:$room_version")
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
+    implementation(project(":lib_core"))
     implementation(libs.androidx.core.ktx)
     implementation("com.google.android.material:material:1.13.0")
-    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+    implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
@@ -55,11 +54,11 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation("androidx.constraintlayout:constraintlayout:2.2.1")
-    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.logging.interceptor)
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
-    implementation("com.squareup.retrofit2:retrofit:2.6.1")
-    implementation("com.squareup.retrofit2:converter-gson:2.6.1")
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity)
     testImplementation(libs.junit)

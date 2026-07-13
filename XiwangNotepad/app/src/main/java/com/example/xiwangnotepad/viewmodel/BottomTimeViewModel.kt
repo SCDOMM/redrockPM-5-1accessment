@@ -3,8 +3,8 @@ package com.example.xiwangnotepad.viewmodel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.example.xiwangnotepad.repository.data.HmTimeModel
-import com.example.xiwangnotepad.repository.data.YmdHmTimeModel
+import com.example.lib.core.repository.data.HmTimeModel
+import com.example.lib.core.repository.data.YmdHmTimeModel
 
 /**   
  * 包名称： com.example.xiwangnotepad.viewmodel
@@ -17,7 +17,7 @@ import com.example.xiwangnotepad.repository.data.YmdHmTimeModel
 class BottomTimeViewModel: ViewModel (){
     private var _liveData = MutableLiveData<HmTimeModel>()
     val liveData: LiveData<HmTimeModel> get() = _liveData
-    fun setTime(time:HmTimeModel){
+    fun setTime(time: HmTimeModel){
         _liveData.value=time
     }
 }

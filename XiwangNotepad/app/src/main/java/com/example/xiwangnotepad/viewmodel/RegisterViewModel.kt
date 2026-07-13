@@ -5,11 +5,11 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.xiwangnotepad.repository.ResponseSingleData
-import com.example.xiwangnotepad.repository.api.PersonalClient
-import com.example.xiwangnotepad.repository.data.RegisterDTO
-import com.example.xiwangnotepad.repository.data.RegisterModel
+import com.example.lib.core.repository.data.RegisterModel
 import kotlinx.coroutines.launch
+import com.example.lib.core.repository.data.*
+import com.example.lib.core.repository.*
+import com.example.lib.core.repository.api.PersonalClient
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -25,7 +25,7 @@ import retrofit2.Response
 class RegisterViewModel: ViewModel() {
     private val _liveData= MutableLiveData<RegisterState>()
     val liveData: LiveData<RegisterState>get()=_liveData
-    fun requestData(data:RegisterModel){
+    fun requestData(data: RegisterModel){
         if (data.userName.isEmpty()||data.account.isEmpty() || data.password.isEmpty()) {
             _liveData.value = RegisterState.Failed("错误！有信息为空！")
             return

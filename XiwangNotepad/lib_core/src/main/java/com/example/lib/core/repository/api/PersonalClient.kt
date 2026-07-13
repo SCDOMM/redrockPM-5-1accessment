@@ -1,11 +1,8 @@
-package com.example.xiwangnotepad.repository.api
+package com.example.lib.core.repository.api
 
-import com.example.xiwangnotepad.Config
-import com.example.xiwangnotepad.repository.ResponseSingleData
-import com.example.xiwangnotepad.repository.data.LoginDTO
-import com.example.xiwangnotepad.repository.data.LoginModel
-import com.example.xiwangnotepad.repository.data.RegisterDTO
-import com.example.xiwangnotepad.repository.data.RegisterModel
+import com.example.lib.core.repository.Config
+import com.example.lib.core.repository.*
+import com.example.lib.core.repository.data.*
 import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
