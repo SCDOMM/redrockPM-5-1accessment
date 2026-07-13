@@ -23,6 +23,7 @@ class MainActivity : FragmentActivity() {
         setContentView(binding.root)
         initEvent()
         initBNV()
+        initGradleTest()
     }
 
     fun initEvent() {
@@ -59,6 +60,12 @@ class MainActivity : FragmentActivity() {
             }
             true
         }
+    }
+    fun initGradleTest(){
+
+
+
+
     }
 
 }
