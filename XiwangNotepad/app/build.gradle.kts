@@ -44,6 +44,7 @@ dependencies {
     ksp(libs.androidx.room.compiler)
 
     implementation(project(":lib_core"))
+    implementation(project(":feature_login"))
     implementation(libs.androidx.core.ktx)
     implementation("com.google.android.material:material:1.13.0")
     implementation(libs.androidx.swiperefreshlayout)

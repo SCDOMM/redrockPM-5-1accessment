@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 rootProject.name = "XiwangNotepad"
 include(":app")
 include(":lib_core")
+include(":feature_login")

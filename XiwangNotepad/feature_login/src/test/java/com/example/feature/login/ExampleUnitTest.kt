@@ -1,4 +1,4 @@
-package com.example.lib.core
+package com.example.feature.login
 
 import org.junit.Test
 
